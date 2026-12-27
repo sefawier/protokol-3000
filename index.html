@@ -279,7 +279,7 @@
     /* Spider-Man köşe ağı (yalnızca Spider-Man temasında görünür) */
     .corner-web {
       position: fixed;
-      top: 60px;
+      top: calc(60px + env(safe-area-inset-top, 0px));
       right: 0;
       width: 180px;
       height: 180px;
@@ -302,14 +302,14 @@
       z-index: 1;
     }
 
-    /* 1) ÜST BAR (100% Genişlik, Sabit 60px, Keskin Alt Çizgi) */
+    /* 1) ÜST BAR (Tam Genişlik, iOS Çentik/Dynamic Island Safe-Area Uyumlu) */
     .topbar {
-      height: 60px;
+      min-height: calc(60px + env(safe-area-inset-top, 0px));
       width: 100%;
       flex-shrink: 0;
       background: var(--surface);
       border-bottom: 2px solid var(--border);
-      padding: 0 18px;
+      padding: env(safe-area-inset-top, 0px) 18px 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1192,7 +1192,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
     }
 
     .modal-box {
@@ -1320,7 +1320,7 @@
     }
 
     @media (max-width: 720px) {
-      .topbar { padding: 0 12px; gap: 8px; }
+      .topbar { padding: env(safe-area-inset-top, 0px) 12px 0 12px; gap: 8px; }
       .brand-title { font-size: 13.5px; }
       .status-chip { padding: 5px 9px; font-size: 11px; gap: 6px; }
       .main-area {
