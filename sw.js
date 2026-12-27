@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sistem-protokol-v13';
+const CACHE_NAME = 'sistem-protokol-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
